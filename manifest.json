@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>180 AI Beta — 180 Digital, Co.</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#1b2234" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icon.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="theme-soft is-empty">
+  <div id="customCursor" class="custom-cursor" aria-hidden="true"></div>
+  <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+  <input type="file" id="hiddenFileInput" accept=".txt,.md,.js,.py,.html,.css,.json,.csv,image/*" hidden />
+
+  <div class="liquid-desktop">
+    <!-- Left Apple Liquid Glass Sidebar -->
+    <aside class="glass-sidebar" id="workspaceRail">
+      <div class="sidebar-header">
+        <a href="#top" id="brandHomeLink" class="brand-identity">
+          <span class="app-squircle">180</span>
+          <div class="brand-labels">
+            <span class="brand-title">180 AI</span>
+            <span class="brand-sub">180 Digital, Co.</span>
+          </div>
+        </a>
+        <span class="glass-pill-tag" title="Release v2.0 Codename vNY">v2.0 · vNY</span>
+      </div>
+
+      <div class="sidebar-actions">
+        <button type="button" id="newThreadBtn" class="glass-btn glass-btn-tint">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span>New Thread</span>
+        </button>
+        <button type="button" id="quickJumpBtn" class="glass-btn glass-btn-icon" title="Quick Jump (⌘K)">
+          <kbd>⌘K</kbd>
+        </button>
+      </div>
+
+      <div class="sidebar-scroll">
+        <section class="sidebar-section">
+          <div class="section-header">
+            <span>Threads</span>
+            <button type="button" id="clearAllThreadsBtn" class="link-action">Clear</button>
+          </div>
+          <div id="threadsList" class="sidebar-items"></div>
+        </section>
+
+        <section class="sidebar-section">
+          <div class="section-header">
+            <span>Pinned</span>
+          </div>
+          <div id="pinnedList" class="sidebar-items">
+            <div class="empty-hint">No pinned items</div>
+          </div>
+        </section>
+      </div>
+
+      <div class="sidebar-footer">
+        <button type="button" id="releasesBtn" class="footer-nav-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <span>Major Milestones</span>
+        </button>
+        <button type="button" id="settingsBtn" class="footer-nav-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Settings &amp; Labs</span>
+        </button>
+        <button type="button" id="profileBtn" class="footer-nav-btn">
+          <span class="live-dot" id="storageDot"></span>
+          <span id="profileLabel">Local Session</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Liquid Glass Stage -->
+    <main class="glass-stage">
+      <header class="glass-topbar">
+        <div class="topbar-cluster">
+          <button type="button" id="mobileMenuBtn" class="glass-btn glass-btn-icon mobile-only" title="Toggle Sidebar">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <span id="activeThreadTitle" class="topbar-thread">New thread</span>
+        </div>
+
+        <div class="topbar-cluster">
+          <span class="topbar-meta">180 Digital, Co. · v2.0 (vNY)</span>
+          <button type="button" id="exportThreadBtn" class="glass-btn" title="Export thread as Markdown">Export .md</button>
+        </div>
+      </header>
+
+      <!-- Scrollable Workspace Stream -->
+      <div class="stage-body" id="feedScroll">
+        <div class="welcome-stage" id="emptyCanvas">
+          <div class="welcome-container">
+            <div class="greeting-time-bar">
+              <span id="greetingText" class="greeting-text">Good evening</span>
+              <span id="locationClockPill" class="location-clock-pill">Local Time</span>
+            </div>
+
+            <h1 class="welcome-title">180 AI Beta</h1>
+            <p class="welcome-subtitle">Search, compare, compute, and test code in a single workspace.</p>
+
+            <!-- Clean General Apple Grouped Liquid Glass List -->
+            <div class="glass-grouped-list">
+              <div class="grouped-list-header">SUGGESTED</div>
+
+              <button type="button" class="workflow-row" data-q="Compare MacBook Air vs ThinkPad X1 Carbon">
+                <span class="apple-tag">Compare</span>
+                <span class="wf-title">MacBook Air vs ThinkPad X1 Carbon</span>
+                <span class="wf-desc">Side-by-side breakdown</span>
+              </button>
+
+              <button type="button" class="workflow-row" data-q="Write an interactive HTML/CSS counter button">
+                <span class="apple-tag">Code</span>
+                <span class="wf-title">Interactive HTML/CSS counter button</span>
+                <span class="wf-desc">Live browser preview</span>
+              </button>
+
+              <button type="button" class="workflow-row" data-q="Solve 2x^2 - 5x - 3 = 0">
+                <span class="apple-tag">Math</span>
+                <span class="wf-title">Solve quadratic equation</span>
+                <span class="wf-desc">Step-by-step roots</span>
+              </button>
+
+              <button type="button" class="workflow-row" id="workflowAttachTrigger">
+                <span class="apple-tag">File</span>
+                <span class="wf-title">Open a CSV or text file</span>
+                <span class="wf-desc">Inspect locally</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="messages-column" id="messagesColumn"></div>
+      </div>
+
+      <!-- Floating Liquid Glass Command Capsule -->
+      <div class="glass-dock">
+        <form class="glass-composer" id="composerForm">
+          <div id="attachmentBar" class="attachment-pill" hidden></div>
+
+          <div class="glass-input-well">
+            <textarea id="promptInput" rows="1" placeholder="Ask anything..." autofocus></textarea>
+          </div>
+
+          <div class="composer-controls">
+            <div class="controls-left">
+              <button type="button" id="attachBtn" class="glass-btn" title="Attach file">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                <span>Attach</span>
+              </button>
+
+              <button type="button" id="voiceBtn" class="glass-btn" title="Voice input">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
+                <span>Voice</span>
+              </button>
+
+              <label class="apple-switch-wrap" title="Web grounding">
+                <span class="switch-caption">180 Search</span>
+                <span class="apple-switch">
+                  <input type="checkbox" id="webSearchCheck" checked />
+                  <span class="apple-switch-track">
+                    <span class="apple-switch-knob"></span>
+                  </span>
+                </span>
+              </label>
+            </div>
+
+            <button type="submit" class="glass-btn glass-btn-tint glass-run-btn" id="sendBtn">
+              <span>Run</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <!-- Settings & Labs Liquid Glass Sheet -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="glass-sheet">
+      <div class="sheet-header">
+        <h2>Settings &amp; Labs</h2>
+        <button type="button" id="closeSettingsBtn" class="glass-btn glass-btn-icon">&times;</button>
+      </div>
+      <div class="sheet-body">
+        <div class="sheet-field">
+          <span class="sheet-label">Liquid Glass Appearance</span>
+          <div class="glass-segmented" id="themeSelector">
+            <button type="button" data-theme="theme-soft" class="active">Horizon Glass</button>
+            <button type="button" data-theme="theme-light">Daylight Frost</button>
+            <button type="button" data-theme="theme-warm">Amber Dusk</button>
+          </div>
+        </div>
+
+        <div class="sheet-field">
+          <span class="sheet-label">Pointer</span>
+          <div class="glass-segmented" id="cursorSelector">
+            <button type="button" data-cursor="default" class="active">Default</button>
+            <button type="button" data-cursor="dot">Dot</button>
+            <button type="button" data-cursor="ring">Ring</button>
+          </div>
+        </div>
+
+        <div class="sheet-switches">
+          <label class="apple-switch-row">
+            <span class="sheet-label">Multi-step query decomposition</span>
+            <span class="apple-switch">
+              <input type="checkbox" id="betaMultiStepCheck" checked />
+              <span class="apple-switch-track"><span class="apple-switch-knob"></span></span>
+            </span>
+          </label>
+
+          <label class="apple-switch-row">
+            <span class="sheet-label">Suggested follow-up chips</span>
+            <span class="apple-switch">
+              <input type="checkbox" id="betaChipsCheck" checked />
+              <span class="apple-switch-track"><span class="apple-switch-knob"></span></span>
+            </span>
+          </label>
+        </div>
+
+        <div class="sheet-field">
+          <label class="sheet-label" for="toneInput">Custom Instructions</label>
+          <input type="text" id="toneInput" class="glass-text-input" placeholder="e.g. Keep answers concise" />
+        </div>
+
+        <div class="sheet-field">
+          <label class="sheet-label" for="byokInput">Optional OpenAI-Compatible Key</label>
+          <input type="password" id="byokInput" class="glass-text-input" placeholder="sk-... (optional, localStorage only)" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Major Milestones Liquid Glass Sheet -->
+  <div class="modal-backdrop" id="releasesModal">
+    <div class="glass-sheet" style="max-width:460px;">
+      <div class="sheet-header">
+        <h2>Major Release Milestones</h2>
+        <button type="button" id="closeReleasesBtn" class="glass-btn glass-btn-icon">&times;</button>
+      </div>
+      <div class="sheet-body">
+        <p class="sheet-caption">180 AI Beta tracks major multi-month releases only.</p>
+        <div id="releasesList" class="milestones-stack"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Jump Liquid Glass Sheet (⌘K) -->
+  <div class="modal-backdrop" id="jumpModal">
+    <div class="glass-sheet">
+      <div class="sheet-header">
+        <h2>Quick Jump</h2>
+        <button type="button" id="closeJumpBtn" class="glass-btn glass-btn-icon">&times;</button>
+      </div>
+      <div class="sheet-body">
+        <input type="text" id="jumpInput" class="glass-text-input" placeholder="Filter threads or pinned items..." />
+        <div id="jumpResults" class="sidebar-items" style="max-height:220px;overflow-y:auto;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Local Storage Liquid Glass Sheet -->
+  <div class="modal-backdrop" id="profileModal">
+    <div class="glass-sheet" style="max-width:360px;">
+      <div class="sheet-header">
+        <h2>Local Browser Storage</h2>
+        <button type="button" id="closeProfileBtn" class="glass-btn glass-btn-icon">&times;</button>
+      </div>
+      <form id="profileForm" class="sheet-body">
+        <p class="sheet-caption">Keep threads and pinned items in this browser's localStorage across reloads.</p>
+        <div class="sheet-field">
+          <label class="sheet-label" for="profileNameInput">Display Name</label>
+          <input type="text" id="profileNameInput" class="glass-text-input" placeholder="Your name" required />
+        </div>
+        <button type="submit" class="glass-btn glass-btn-tint" style="width:100%;">Enable Local Storage</button>
+      </form>
+      <div id="profileActiveView" class="sheet-body" style="display:none;">
+        <p class="sheet-caption">Local storage active for <strong id="activeProfileName">User</strong>.</p>
+        <button type="button" id="resetStorageBtn" class="glass-btn" style="width:100%;">Reset Local Storage</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(function() {});
+    }
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
+-
